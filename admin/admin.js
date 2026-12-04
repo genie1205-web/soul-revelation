@@ -22,6 +22,7 @@
     ['assets/img/works/01-golden-bird.webp', '內耗黑線化為金鳥'],
     ['assets/img/works/05-before-knock.webp', '敲門之前'],
     ['assets/img/works/07-sprout.webp', '暗處發芽'],
+    ['assets/img/works/10-courage-to-be-disliked.webp', '被討厭的勇氣'],
     ['assets/img/works/12-kintsugi.webp', '金繼的碗'],
     ['assets/img/works/15-fire-keeper.webp', '守火的人'],
     ['assets/img/works/21-quiet-tide.webp', '安靜退潮']
