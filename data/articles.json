@@ -1,5 +1,17 @@
 [
   {
+    "slug": "anxiety-fire",
+    "title": "你的焦慮，不是不知足",
+    "category": "顯影手記",
+    "summary": "日子明明過得去，心裡卻一直慌。那份慌不是你不知足，是你心裡有一個部分，從來沒有放棄。",
+    "cover": "assets/img/works/15-fire-keeper.webp",
+    "coverAlt": "顯影圖〈守火的人〉：跪坐閉眼的女子，雙手捧著一簇暗紅的小火，冷風吹到掌邊就散了",
+    "date": "2026-12-04",
+    "status": "published",
+    "updated": "2026-12-04T04:58:05.369Z",
+    "readMin": 1
+  },
+  {
     "slug": "quiet-ebb",
     "title": "不必翻臉，也可以走遠",
     "category": "陰影對話",
