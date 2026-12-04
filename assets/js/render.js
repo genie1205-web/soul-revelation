@@ -17,6 +17,12 @@
       text: '',            /* 由網站設定的「免費資源說明」填入 */
       button: '免費領取',
       link: 'kit'
+    },
+    booking: {
+      title: '想先聊聊你的狀況嗎？',
+      text: '預約一段 20 分鐘的免費線上通話。我會聽你說說現在卡住的地方，一起看看顯影創作適不適合你。',
+      button: '預約免費認識通話',
+      link: 'booking'
     }
   };
 
@@ -128,6 +134,7 @@
 '      <a href="' + (root || './') + '"' + cur('home') + '>首頁</a>\n' +
 '      <a href="' + root + 'articles/"' + cur('articles') + '>顯影手記</a>\n' +
 '      <a href="' + root + '#about">關於 Genie</a>\n' +
+'      <a href="' + root + '#booking" data-needs="booking" hidden>預約通話</a>\n' +
 '      <a class="btn btn-gold btn-sm" href="' + root + '#course">認識線上課</a>\n' +
 '    </nav>\n' +
 '  </div>\n' +
@@ -161,6 +168,7 @@
       if (site.courseUrl) { href = withRoot(site.courseUrl, root); text = cta.launchButton; }
       else if (site.igUrl) { href = site.igUrl; }
     } else if (cta.link === 'kit' && site.kitUrl) { href = site.kitUrl; }
+    else if (cta.link === 'booking' && site.bookingUrl) { href = site.bookingUrl; }
     var ext = /^https?:/i.test(href) ? ' target="_blank" rel="noopener"' : '';
     return '        <a class="btn btn-gold" data-link="' + cta.link + '"' + extra + ' href="' + esc(href) + '"' + ext + '>' + esc(text) + '</a>\n';
   }
@@ -195,7 +203,7 @@
     var ctaHtml = '';
     if (cta) {
       ctaHtml =
-'      <aside class="cta-box"' + (cta.link === 'kit' ? ' data-needs="kit"' : '') + '>\n' +
+'      <aside class="cta-box"' + (cta.link === 'kit' || cta.link === 'booking' ? ' data-needs="' + cta.link + '"' + (site[cta.link + 'Url'] ? '' : ' hidden') : '') + '>\n' +
 '        <h2>' + esc(cta.title) + '</h2>\n' +
 '        <p' + (cta.link === 'kit' ? ' data-text="kitText"' : '') + '>' + esc(cta.text) + '</p>\n' +
 ctaLink(cta, site, root) +

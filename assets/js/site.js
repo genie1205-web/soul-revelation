@@ -74,7 +74,7 @@
   /* 網站設定：課程、免費資源、IG */
   getJSON('data/site.json').then(function (site) {
     var launched = !!site.courseUrl;
-    var links = { course: site.courseUrl || site.igUrl, kit: site.kitUrl, ig: site.igUrl };
+    var links = { course: site.courseUrl || site.igUrl, kit: site.kitUrl, ig: site.igUrl, booking: site.bookingUrl };
     Array.prototype.forEach.call(document.querySelectorAll('[data-link]'), function (a) {
       var url = links[a.getAttribute('data-link')];
       if (!url) return;

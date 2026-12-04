@@ -32,7 +32,7 @@
   var DEFAULT_CATS = ['顯影手記', '陰影對話', '創作方法'];
   var DEFAULT_SITE = {
     siteUrl: 'https://genie1205-web.github.io/soul-revelation/',
-    courseUrl: '', kitUrl: '',
+    courseUrl: '', bookingUrl: '', kitUrl: '',
     kitText: '留下 Email，我會把免費的顯影資源寄給你。',
     igUrl: 'https://www.instagram.com/genie_place/'
   };
@@ -443,7 +443,10 @@
   function updateCounter() { $('summary-count').textContent = $('f-summary').value.trim().length + ' 字'; }
   function updateCtaHint() {
     var v = $('f-cta').value;
-    $('cta-hint').textContent = v === 'kit' && !(site && site.kitUrl) ? '網站設定還沒填 Kit 表單網址，這個按鈕會先藏起來。' : '';
+    var msg = '';
+    if (v === 'kit' && !(site && site.kitUrl)) msg = '網站設定還沒填 Kit 表單網址，這個按鈕會先藏起來。';
+    if (v === 'booking' && !(site && site.bookingUrl)) msg = '網站設定還沒填預約表單網址，這個按鈕會先藏起來。';
+    $('cta-hint').textContent = msg;
   }
 
   /* 封面 */
@@ -703,6 +706,7 @@
   /* ── 網站設定 ── */
   function fillSettings() {
     $('s-course').value = site.courseUrl || '';
+    $('s-booking').value = site.bookingUrl || '';
     $('s-kit').value = site.kitUrl || '';
     $('s-kittext').value = site.kitText || '';
     $('s-ig').value = site.igUrl || '';
@@ -714,11 +718,11 @@
     if (busy) return;
     var m = $('settings-msg');
     var next = Object.assign({}, site, {
-      courseUrl: $('s-course').value.trim(),
+      courseUrl: $('s-course').value.trim(), bookingUrl: $('s-booking').value.trim(),
       kitUrl: $('s-kit').value.trim(), kitText: $('s-kittext').value.trim(),
       igUrl: $('s-ig').value.trim(), siteUrl: $('s-site').value.trim().replace(/\/?$/, '/')
     });
-    var bad = ['courseUrl', 'kitUrl', 'igUrl', 'siteUrl'].filter(function (k) { return next[k] && !/^https:\/\//i.test(next[k]); });
+    var bad = ['courseUrl', 'bookingUrl', 'kitUrl', 'igUrl', 'siteUrl'].filter(function (k) { return next[k] && !/^https:\/\//i.test(next[k]); });
     if (bad.length) { m.className = 'msg err'; m.textContent = '網址要 https:// 開頭。'; return; }
     busy = true; $('settings-save').disabled = true; m.className = 'msg'; m.textContent = '儲存中…';
     commit([{ path: 'data/site.json', text: JSON.stringify(next, null, 2) }], '更新網站設定').then(function () {

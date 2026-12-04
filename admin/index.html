@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css?v=20261204b">
+<link rel="stylesheet" href="admin.css?v=20261204c">
 </head>
 <body>
 
@@ -179,6 +179,7 @@
             <label for="f-cta">文末行動按鈕</label>
             <select id="f-cta">
               <option value="course">課程：《感知顯影線上課》</option>
+              <option value="booking">預約：免費認識通話</option>
               <option value="kit">免費資源：留 Email 領取</option>
               <option value="">不放</option>
             </select>
@@ -200,6 +201,11 @@
         <label for="s-course">《感知顯影線上課》報名頁網址</label>
         <input type="text" id="s-course" placeholder="還沒開課就空著">
         <p class="hint">空著：課程按鈕顯示「追蹤 IG，開課第一時間知道」，帶去 IG。開課後填報名頁網址（https:// 開頭），按鈕會自動變成「看課程內容」。</p>
+      </div>
+      <div class="field">
+        <label for="s-booking">預約表單網址（Kit）</label>
+        <input type="url" id="s-booking" placeholder="https://…">
+        <p class="hint">填 Kit「預約免費認識通話」表單的網址（填完會自動跳到 Google 預約頁）。空著的話，首頁的預約區塊、導覽列的「預約通話」、文章文末的預約按鈕都會先藏起來。</p>
       </div>
       <div class="field">
         <label for="s-kit">免費資源（Kit 表單）網址</label>
@@ -251,7 +257,7 @@
   <div class="stage"><iframe id="pv-frame" title="文章預覽"></iframe></div>
 </div>
 
-<script src="../assets/js/render.js?v=20261204b"></script>
-<script src="admin.js?v=20261204b"></script>
+<script src="../assets/js/render.js?v=20261204c"></script>
+<script src="admin.js?v=20261204c"></script>
 </body>
 </html>
