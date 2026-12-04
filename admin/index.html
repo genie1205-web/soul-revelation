@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>後台｜靈魂顯影所</title>
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- ───── 登入 ───── -->
+<div class="login" id="view-login">
+  <form class="card" id="login-form" autocomplete="off">
+    <img src="../assets/img/logo-light.png" alt="靈魂顯影所">
+    <h1>主理人後台</h1>
+    <p class="sub">在這裡寫文章、上架到官網。</p>
+    <div class="field">
+      <label for="login-key">登入鑰匙</label>
+      <input type="password" id="login-key" placeholder="貼上你在 GitHub 建的鑰匙（github_pat_ 開頭）" required>
+      <p class="hint">鑰匙只會存在這台電腦的瀏覽器，不會傳到 GitHub 以外的地方。</p>
+    </div>
+    <label class="check"><input type="checkbox" id="login-remember" checked> 記住這台電腦（公用電腦請取消勾選）</label>
+    <button class="btn gold" type="submit" id="login-btn">登入</button>
+    <p class="msg" id="login-msg" role="alert"></p>
+
+    <details>
+      <summary>第一次使用？怎麼拿到登入鑰匙</summary>
+      <ol>
+        <li>打開 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 建立鑰匙的頁面</a>（要先登入 GitHub）。</li>
+        <li><b>Token name</b> 填「靈魂顯影所後台」；<b>Expiration</b> 選 1 年（到期再建一把）。</li>
+        <li><b>Repository access</b> 選「Only select repositories」，只勾網站倉庫 <b id="help-repo">soul-revelation</b>。</li>
+        <li><b>Permissions</b> → Repository permissions → <b>Contents</b> 改成「Read and write」。</li>
+        <li>按最下面 <b>Generate token</b>，複製那一串字，貼到上面的格子。</li>
+      </ol>
+    </details>
+    <details>
+      <summary>鑰匙的安全守則・不小心外洩怎麼辦</summary>
+      <ol>
+        <li>鑰匙<b>只貼在這個登入格</b>。不要貼到群組、聊天室、Email，不要截圖，也不要存進任何檔案或上傳 GitHub。</li>
+        <li>懷疑外洩（貼錯地方、截圖傳出去、電腦借人用過），<b>馬上作廢</b>：打開 <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">GitHub 的鑰匙清單</a>，點「靈魂顯影所後台」，按 <b>Revoke</b>（作廢）。</li>
+        <li>照上面「怎麼拿到登入鑰匙」再建一把新的，回來重新登入。</li>
+        <li>作廢之後，舊鑰匙立刻失效，別人拿到也動不了你的官網。</li>
+      </ol>
+    </details>
+    <details>
+      <summary>進階：網站倉庫</summary>
+      <div class="field" style="margin-top:10px">
+        <label for="login-repo">倉庫名稱（帳號/倉庫）</label>
+        <input type="text" id="login-repo" value="genie1205-web/soul-revelation">
+      </div>
+    </details>
+  </form>
+</div>
+
+<!-- ───── 主畫面 ───── -->
+<div id="view-app" hidden>
+  <header class="top">
+    <div class="in">
+      <img src="../assets/img/logo-light.png" alt="靈魂顯影所">
+      <span class="tag">後台</span>
+      <nav class="tabs" role="tablist">
+        <button class="tab" role="tab" data-tab="list" aria-selected="true">文章</button>
+        <button class="tab" role="tab" data-tab="edit" aria-selected="false">寫文章</button>
+        <button class="tab" role="tab" data-tab="settings" aria-selected="false">網站設定</button>
+      </nav>
+      <div class="right">
+        <a href="../" target="_blank" rel="noopener">看前台 ↗</a>
+        <button class="linkbtn" type="button" id="logout">登出</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 文章列表 -->
+  <main class="page" id="tab-list">
+    <div style="display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px">
+      <div><h2>所有文章</h2><p class="intro" style="margin:0">已上架的文章，前台「顯影手記」看得到；下架的只有這裡看得到。</p></div>
+      <button class="btn gold" type="button" id="new-post">＋ 寫新文章</button>
+    </div>
+    <div class="list" id="post-list"></div>
+  </main>
+
+  <!-- 編輯器 -->
+  <main class="page" id="tab-edit" hidden>
+    <h2 id="edit-title">寫新文章</h2>
+    <p class="intro">寫的時候會自動存草稿在這台電腦；按「上架」才會出現在官網。</p>
+    <div class="restore" id="restore-box" hidden>
+      <span id="restore-text">有一份還沒上架的草稿。</span>
+      <button class="btn sm gold" type="button" id="restore-yes">接著寫</button>
+      <button class="btn sm" type="button" id="restore-no">不用，丟掉它</button>
+    </div>
+    <form class="editor" id="edit-form" autocomplete="off" onsubmit="return false">
+      <div>
+        <div class="field">
+          <label for="f-title">標題</label>
+          <input type="text" id="f-title" maxlength="60" placeholder="例如：明明沒做什麼，心卻累了一整天">
+        </div>
+        <div class="field">
+          <label for="f-summary">摘要 <span class="counter" id="summary-count">0 字</span></label>
+          <textarea id="f-summary" rows="2" maxlength="160" placeholder="一兩句話，讓人想點進來讀"></textarea>
+          <p class="hint">建議 40～80 字，會出現在文章卡片和分享到 IG、Threads 的預覽裡。</p>
+        </div>
+        <div class="field">
+          <label for="f-body">內文</label>
+          <div class="toolbar" aria-label="排版工具">
+            <button type="button" data-md="h2">小標</button>
+            <button type="button" data-md="h3">小小標</button>
+            <button type="button" data-md="bold">粗體</button>
+            <button type="button" data-md="quote">引言</button>
+            <button type="button" data-md="list">清單</button>
+            <button type="button" data-md="hr">分隔線</button>
+            <button type="button" data-md="link">連結</button>
+            <button type="button" data-md="img">插入圖片</button>
+          </div>
+          <textarea class="body" id="f-body" placeholder="空一行就是新的一段。"></textarea>
+          <p class="hint">空一行＝新段落　·　## 小標　·　**粗體**　·　> 引言　·　- 清單</p>
+        </div>
+        <div class="field">
+          <label for="f-quote">療癒金句（選填，會放在文末的大字區）</label>
+          <textarea id="f-quote" rows="2" placeholder="例如：你的敏感不是負擔，是天賦。它只是還沒被顯影出來。"></textarea>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="panel publish-box">
+          <p class="draft-note" id="draft-note">還沒有草稿</p>
+          <div style="margin-top:12px">
+            <button class="btn" type="button" id="btn-preview">預覽</button>
+            <button class="btn gold" type="button" id="btn-publish">上架</button>
+          </div>
+          <ol class="steps" id="pub-steps" hidden>
+            <li data-step="1">把文章送到 GitHub</li>
+            <li data-step="2">官網更新中（約 1～2 分鐘）</li>
+            <li data-step="3">已經出現在官網</li>
+          </ol>
+          <p class="msg" id="pub-msg" role="status"></p>
+        </div>
+
+        <div class="panel">
+          <span class="label">封面圖</span>
+          <div class="cover-box">
+            <div class="ph" id="cover-ph">還沒有封面</div>
+            <img id="cover-img" alt="" hidden>
+            <div class="cover-acts">
+              <button class="btn sm" type="button" id="cover-upload">上傳圖片</button>
+              <select id="cover-pick" aria-label="用作品圖當封面" style="width:auto;padding:4px 8px;font-size:13.5px">
+                <option value="">或挑作品圖…</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" style="margin:12px 0 0">
+            <label for="f-coveralt">封面圖說明</label>
+            <input type="text" id="f-coveralt" placeholder="例如：黑線化成金色的鳥飛走">
+            <p class="hint">給看不到圖的人和 Google 看。</p>
+          </div>
+          <input type="hidden" id="f-cover">
+        </div>
+
+        <div class="panel">
+          <div class="field">
+            <label for="f-category">分類</label>
+            <input type="text" id="f-category" list="cat-list" placeholder="顯影手記">
+            <datalist id="cat-list"></datalist>
+          </div>
+          <div class="field">
+            <label for="f-date">發布日期</label>
+            <input type="date" id="f-date">
+          </div>
+          <div class="field">
+            <label for="f-slug">網址代稱</label>
+            <input type="text" id="f-slug" placeholder="例如 tired-heart">
+            <p class="hint" id="slug-hint">只能用小寫英文、數字和 -。上架後就不能改。</p>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label for="f-cta">文末行動按鈕</label>
+            <select id="f-cta">
+              <option value="course">課程：《感知顯影線上課》</option>
+              <option value="kit">免費資源：留 Email 領取</option>
+              <option value="">不放</option>
+            </select>
+            <p class="hint" id="cta-hint"></p>
+          </div>
+        </div>
+      </aside>
+    </form>
+    <input type="file" id="file-cover" accept="image/*" hidden>
+    <input type="file" id="file-body" accept="image/*" hidden>
+  </main>
+
+  <!-- 網站設定 -->
+  <main class="page" id="tab-settings" hidden>
+    <h2>網站設定</h2>
+    <p class="intro">這裡的連結會套用到整個官網的按鈕，改一次全站都換。</p>
+    <form class="panel" id="settings-form" autocomplete="off" style="max-width:760px">
+      <div class="field">
+        <label for="s-course">《感知顯影線上課》報名頁網址</label>
+        <input type="text" id="s-course" placeholder="還沒開課就空著">
+        <p class="hint">空著：課程按鈕顯示「追蹤 IG，開課第一時間知道」，帶去 IG。開課後填報名頁網址（https:// 開頭），按鈕會自動變成「看課程內容」。</p>
+      </div>
+      <div class="field">
+        <label for="s-kit">免費資源（Kit 表單）網址</label>
+        <input type="url" id="s-kit" placeholder="https://…">
+        <p class="hint">空著的話，首頁和文章裡「免費領取」的按鈕會先藏起來。</p>
+      </div>
+      <div class="field">
+        <label for="s-kittext">免費資源說明（文章文末會用到）</label>
+        <input type="text" id="s-kittext">
+      </div>
+      <div class="field">
+        <label for="s-ig">Instagram 網址</label>
+        <input type="url" id="s-ig" placeholder="https://www.instagram.com/…">
+        <p class="hint">新帳號建好後，把這裡換成新帳號的網址，全站的 IG 按鈕會一起換。</p>
+      </div>
+      <div class="field">
+        <label for="s-site">官網網址</label>
+        <input type="url" id="s-site">
+        <p class="hint">分享預覽圖會用到。之後換成自己的網域時，改這裡，再按下面的「重新產生所有文章頁」。</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn gold" type="submit" id="settings-save">儲存設定</button>
+        <button class="btn" type="button" id="rebuild-all">重新產生所有文章頁</button>
+      </div>
+      <p class="msg" id="settings-msg" role="status"></p>
+    </form>
+
+    <section class="panel" style="max-width:760px;margin-top:24px">
+      <h3 style="font-size:18px;margin-bottom:8px">資安守則</h3>
+      <ul style="margin-left:1.2em;color:var(--linen);font-size:15px">
+        <li>官網不收、也不存任何個資。報名、付款交給結帳平台，名單交給 Kit，身分證字號、信用卡號不會經過這裡。</li>
+        <li>官網的檔案是公開的。上架前，後台會自動擋下看起來像身分證字號、信用卡號、金鑰的字。</li>
+        <li>登入鑰匙只存在這台電腦的瀏覽器。不要貼到群組、不要截圖、不要放進檔案或上傳 GitHub。</li>
+        <li>鑰匙不小心外洩：到 <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">GitHub 的鑰匙清單</a> 按 Revoke 作廢，再建一把新的重新登入。</li>
+        <li>在公用電腦登入時，取消「記住這台電腦」，用完按右上角「登出」。</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<!-- 預覽 -->
+<div class="preview" id="preview" hidden>
+  <div class="bar">
+    <b>預覽（還沒上架）</b>
+    <button class="btn sm" type="button" id="pv-desk">電腦</button>
+    <button class="btn sm" type="button" id="pv-phone">手機</button>
+    <button class="btn sm gold" type="button" id="pv-close">關閉預覽</button>
+  </div>
+  <div class="stage"><iframe id="pv-frame" title="文章預覽"></iframe></div>
+</div>
+
+<script src="../assets/js/render.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
