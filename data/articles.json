@@ -1,5 +1,17 @@
 [
   {
+    "slug": "quiet-ebb",
+    "title": "不必翻臉，也可以走遠",
+    "category": "陰影對話",
+    "summary": "想吵，怕撕破臉；想忍，又嚥不下那口氣。關係卡住的時候，你不是只能吵或忍，還可以安靜地退一點。",
+    "cover": "assets/img/works/21-quiet-tide.webp",
+    "coverAlt": "顯影圖〈安靜退潮〉：赤腳站在岸邊、閉著眼的女子，潮水安靜退開，腳下是一片金色的沙",
+    "date": "2026-12-04",
+    "status": "published",
+    "updated": "2026-12-04T04:15:42.051Z",
+    "readMin": 1
+  },
+  {
     "slug": "tired-heart",
     "title": "明明沒做什麼，心卻累了一整天",
     "category": "顯影手記",
