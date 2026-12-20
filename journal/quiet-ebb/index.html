@@ -243,6 +243,8 @@ footer.site p{font-size:13.5px;color:var(--linen);line-height:2}
   #printRoot .page:last-child{page-break-after:auto;break-after:auto}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+/* html2canvas 用一張 gif 量字的基線；被 img{display:block} 影響會量錯，PDF 的字就往下掉 */
+img[src^="data:image/gif"]{display:inline!important}
 </style>
 </head>
 <body>

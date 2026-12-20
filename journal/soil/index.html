@@ -271,6 +271,8 @@ footer.site p{font-size:13.5px;color:var(--linen);line-height:2}
 @media (max-width:560px){.sp-sel{grid-template-columns:1fr}}
 #printRoot .sp-pr{font-family:var(--mono);font-size:7.2pt;line-height:1.45;color:#3D3D3D;word-break:break-word}
 #printRoot .pgrid2{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+/* html2canvas 用一張 gif 量字的基線；被 img{display:block} 影響會量錯，PDF 的字就往下掉 */
+img[src^="data:image/gif"]{display:inline!important}
 </style>
 </head>
 <body>
