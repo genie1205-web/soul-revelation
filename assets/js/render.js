@@ -147,7 +147,7 @@
 '  <div class="wrap">\n' +
 '    <div>\n' +
 '      <img src="' + root + 'assets/img/logo-full-light.png" alt="靈魂顯影所 SOUL REVELATION STUDIO" width="107" height="124">\n' +
-'      <p class="motto">透過顯影創作，活出自由與影響力，成為更完整的自己。</p>\n' +
+'      <p class="motto">讓感受有形</p>\n' +
 '    </div>\n' +
 '    <nav aria-label="頁尾選單">\n' +
 '      <a href="' + root + 'articles/">顯影手記</a>\n' +
