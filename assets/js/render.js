@@ -128,7 +128,7 @@
 '<a class="skip" href="#main">跳到主要內容</a>\n' +
 '<header class="topbar">\n' +
 '  <div class="wrap">\n' +
-'    <a class="brand" href="' + (root || './') + '" aria-label="靈魂顯影所 首頁"><img src="' + root + 'assets/img/logo-light.png" alt="靈魂顯影所 SOUL REVELATION STUDIO" width="324" height="107"></a>\n' +
+'    <a class="brand" href="' + (root || './') + '" aria-label="靈魂顯影所 首頁"><img src="' + root + 'assets/img/logo-light.png" alt="靈魂顯影所 SOUL REVELATION STUDIO" width="324" height="116"></a>\n' +
 '    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">選單</button>\n' +
 '    <nav class="nav" id="site-nav" aria-label="主要選單">\n' +
 '      <a href="' + (root || './') + '"' + cur('home') + '>首頁</a>\n' +
@@ -146,7 +146,7 @@
 '<footer class="footer">\n' +
 '  <div class="wrap">\n' +
 '    <div>\n' +
-'      <img src="' + root + 'assets/img/logo-light.png" alt="靈魂顯影所" width="324" height="107">\n' +
+'      <img src="' + root + 'assets/img/logo-full-light.png" alt="靈魂顯影所 SOUL REVELATION STUDIO" width="107" height="124">\n' +
 '      <p class="motto">透過顯影創作，活出自由與影響力，成為更完整的自己。</p>\n' +
 '    </div>\n' +
 '    <nav aria-label="頁尾選單">\n' +
