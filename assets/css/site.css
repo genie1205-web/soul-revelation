@@ -173,7 +173,7 @@ h2{font-size:clamp(26px,4vw,38px);margin-bottom:18px}
 .footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--linen);font-size:14px}
 .footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:start}
 .footer img{height:124px;width:auto;margin-bottom:14px}
-.footer .motto{font-family:var(--serif);color:var(--paper);letter-spacing:.08em}
+.footer .motto{font-family:var(--serif);color:#E4C185;letter-spacing:.08em}
 .footer nav{display:flex;flex-wrap:wrap;gap:12px 26px;justify-content:flex-end}
 .footer nav a{text-decoration:none;color:var(--linen)}
 .footer nav a:hover{color:var(--gold)}
